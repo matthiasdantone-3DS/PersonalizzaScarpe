@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a2e">
+<title>Personalizza Scarpe - Crea le tue scarpe uniche</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">👟</span>
+    <h1>Personalizza Scarpe</h1>
+  </div>
+  <nav class="topnav">
+    <button id="btnHome" class="navbtn active">Designer</button>
+    <button id="btnProjects" class="navbtn">Progetti</button>
+    <button id="btnAccount" class="navbtn">Account</button>
+  </nav>
+</header>
+
+<main class="app">
+  <section id="viewDesigner" class="view active">
+    <div class="designer">
+      <div class="preview-pane">
+        <div class="shoe-stage">
+          <svg id="shoeSvg" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" aria-label="Anteprima scarpa">
+            <ellipse cx="300" cy="300" rx="230" ry="12" fill="#000" opacity="0.15"/>
+            <g id="part-sole" data-part="suola">
+              <path d="M90 250 Q80 270 100 285 L500 285 Q520 285 515 265 L495 250 Z" fill="#ffffff" stroke="#222" stroke-width="2"/>
+              <path d="M100 285 L500 285" stroke="#ccc" stroke-width="1"/>
+            </g>
+            <g id="part-upper" data-part="tomaia">
+              <path d="M120 250 L110 190 Q100 140 140 120 L260 100 Q340 95 400 110 Q470 130 500 170 L510 250 Z" fill="#e63946" stroke="#222" stroke-width="2"/>
+            </g>
+            <g id="part-toe" data-part="puntale">
+              <path d="M120 250 L110 190 Q100 140 140 120 L180 135 Q150 170 160 230 Z" fill="#f1faee" stroke="#222" stroke-width="2"/>
+            </g>
+            <g id="part-heel" data-part="tallone">
+              <path d="M470 130 L500 170 L510 250 L460 250 L455 160 Z" fill="#1d3557" stroke="#222" stroke-width="2"/>
+            </g>
+            <g id="part-tongue" data-part="linguetta">
+              <path d="M230 105 L250 60 Q270 45 300 50 Q330 55 335 80 L320 110 Z" fill="#a8dadc" stroke="#222" stroke-width="2"/>
+            </g>
+            <g id="part-laces" data-part="lacci">
+              <line x1="225" y1="120" x2="325" y2="115" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+              <line x1="220" y1="140" x2="330" y2="135" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+              <line x1="215" y1="160" x2="335" y2="155" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+              <line x1="210" y1="180" x2="340" y2="175" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g id="part-side" data-part="pannello">
+              <path d="M260 130 Q300 125 340 135 Q360 150 350 180 Q330 200 280 195 Q250 185 245 160 Z" fill="#457b9d" stroke="#222" stroke-width="2"/>
+            </g>
+            <g id="part-logo" data-part="logo">
+              <text id="shoeText" x="300" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff">Nike</text>
+            </g>
+          </svg>
+        </div>
+        <div class="preview-controls">
+          <button id="btnReset" class="btn secondary">Reset</button>
+          <button id="btnSaveProject" class="btn primary">Salva progetto</button>
+        </div>
+      </div>
+      <div class="controls-pane">
+        <h2>Personalizza</h2>
+        <div class="control-group">
+          <label>Parte da colorare</label>
+          <div id="partButtons" class="part-grid"></div>
+        </div>
+        <div class="control-group">
+          <label>Colore selezionato</label>
+          <div class="color-row">
+            <input type="color" id="colorPicker" value="#e63946">
+            <div class="swatches" id="swatches"></div>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Scritta sulla scarpa</label>
+          <input type="text" id="textInput" placeholder="Es. Nike, il tuo nome..." maxlength="16">
+          <div class="text-options">
+            <label>Colore testo <input type="color" id="textColor" value="#ffffff"></label>
+            <label>Dimensione <input type="range" id="textSize" min="12" max="32" value="22"></label>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Dettagli / motivo</label>
+          <select id="patternSelect">
+            <option value="none">Nessuno</option>
+            <option value="dots">Pois</option>
+            <option value="stripes">Strisce</option>
+            <option value="zigzag">Zigzag</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Nome progetto</label>
+          <input type="text" id="projectName" placeholder="Es. Le mie scarpe rosse">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="viewProjects" class="view">
+    <div class="projects">
+      <h2>I tuoi progetti</h2>
+      <div id="projectsList" class="projects-list"></div>
+      <p id="noProjects" class="empty">Nessun progetto salvato. Crea il tuo primo design!</p>
+    </div>
+  </section>
+  <section id="viewAccount" class="view">
+    <div class="account">
+      <h2>Account</h2>
+      <div id="authArea"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Personalizza Scarpe &copy; 2026 - Matthias Dantone</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
